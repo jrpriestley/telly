@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The search box: a dark field, ringed in the accent while it's being typed in. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape>
+            <solid android:color="#33FFFFFF" />
+            <stroke android:width="@dimen/stroke_line" android:color="?attr/tellyAccent" />
+            <corners android:radius="@dimen/corner_large" />
+        </shape>
+    </item>
+    <item>
+        <shape><solid android:color="#1FFFFFFF" /><corners android:radius="@dimen/corner_large" /></shape>
+    </item>
+</selector>

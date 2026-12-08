@@ -1,0 +1,107 @@
+# telly's channels: /etc/telly/channels.toml. Every channel is a rule over what's in
+# Jellyfin, never a list of titles, so whatever is added joins the channels it fits
+# (within hours: the next six hours of the guide stay as shown).
+# `sudo telly check` reads this against Jellyfin; `sudo telly sync` puts a change on
+# the air (the programme on now finishes first). docs/spec.md has every key.
+
+[rooms]                       # each TV, by its fixed address
+main = "10.7.2.5"
+master = "10.7.2.1"
+loft = "10.7.2.4"
+basement = "10.7.2.2"
+
+[[channel]]
+number = 1
+name = "New Arrivals"
+sources = [{ added = "30d" }]             # films and series added in the last 30 days
+order = "shuffle"
+no_repeat_days = 2
+
+[[channel]]
+number = 2
+name = "Movies"
+sources = [{ type = "movie" }]
+order = "shuffle"
+no_repeat_days = 14
+
+[[channel]]
+number = 3
+name = "Kids"
+rating_max = "G"                          # the ladder: G, PG, 14, 18
+sources = [{ genre = ["Animation", "Family", "Children"] }]
+order = "shuffle"
+
+  [[channel.block]]                       # weekend mornings: cartoon series in order
+  days = "sat,sun"
+  from = "07:00"
+  to = "11:00"
+  sources = [{ genre = "Animation", type = "series" }, { series = "Ms Rachel - Songs for Littles - Toddler Learning Videos" }]
+  order = "sequential"
+
+[[package]]
+name = "Networks"
+make = "network"                          # a channel per network: series, in order
+numbers = 100
+order = "sequential"
+merge = { "Channel 5" = ["5"] }           # Jellyfin calls it just "5"
+skip = ["YouTube"]                        # only Ms Rachel, who is on Kids
+
+[[package]]
+name = "TV genres"
+make = "genre"                            # a channel per genre: series, in order
+type = "series"
+numbers = 200
+min_items = 2
+order = "sequential"
+
+[[package]]
+name = "Movie genres"
+make = "genre"                            # a channel per genre: films
+type = "movie"
+numbers = 300
+min_items = 3
+order = "shuffle"
+no_repeat_days = 14
+
+[[package]]
+name = "Shows"
+make = "show"                             # a channel per show, in order from S1 E1
+numbers = 400
+min_seasons = 4                           # series with 4 seasons or more…
+include = ["Breaking Bad", "Prison Break", "Rick and Morty", "Gavin & Stacey", "Ozark",
+           "Stranger Things"]             # …and these, whatever their seasons
+
+# The guide's views, and what ▲ ▼ flip through on the TV. The first is the default.
+[[view]]
+name = "All"
+channels = [1, 2, 3]
+packages = ["Networks", "Movie genres"]
+live = true
+
+[[view]]
+name = "Networks"
+packages = ["Networks"]
+
+[[view]]
+name = "TV genres"
+packages = ["TV genres"]
+
+[[view]]
+name = "Movie genres"
+packages = ["Movie genres"]
+
+[[view]]
+name = "Shows"
+packages = ["Shows"]
+
+[[view]]
+name = "Live"
+live = true
+
+# Live channels: a broadcaster's own free stream (HLS), played at its live point. No
+# listings: the guide shows "Live". The logo is fetched once by the sync and kept on homehub.
+[[live]]
+number = 801
+name = "CityNews Toronto"
+url = "https://citynewsregional.akamaized.net/hls/live/1024052/Regional_Live_7/master.m3u8"
+logo = "https://m.media-amazon.com/images/I/51Icdznow+L.png"

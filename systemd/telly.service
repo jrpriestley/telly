@@ -1,0 +1,33 @@
+[Unit]
+Description=telly: what the TVs ask, and the admin page (https://homehub:8094)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Root reads homehub's certificate key, /etc/telly/jellyfin.env and /etc/shadow (the
+# admin page's sign-in); it writes only /var/lib/telly and /etc/telly (the admin page
+# saves channels.toml), and gets no more of the system than it uses.
+ExecStart=/opt/telly/bin/telly serve
+Restart=on-failure
+RestartSec=5
+StateDirectory=telly
+ReadWritePaths=/etc/telly
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+RestrictSUIDSGID=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+LockPersonality=yes
+SystemCallArchitectures=native
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+
+[Install]
+WantedBy=multi-user.target

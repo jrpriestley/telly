@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- telly over https, with homehub's own CA vouching for homehub; Jellyfin's streams
+     and art over plain http from 10.7.0.1 (the LAN only; Jellyfin has no certificate). -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+    <domain-config>
+        <domain includeSubdomains="false">homehub</domain>
+        <trust-anchors>
+            <certificates src="@raw/homehub_ca" />
+        </trust-anchors>
+    </domain-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">10.7.0.1</domain>
+    </domain-config>
+</network-security-config>

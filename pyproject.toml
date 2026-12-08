@@ -1,0 +1,34 @@
+[project]
+name = "telly"
+version = "0.21.0"
+description = "The house's own TV channels on homehub, made from Jellyfin: one schedule every TV tunes into"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []  # standard library only
+
+[project.scripts]
+telly = "telly.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.8,<0.14"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[tool.ruff]
+line-length = 99
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["telly"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]  # independent of the editable install
+
+[tool.ruff.lint.per-file-ignores]
+"src/telly/web.py" = ["E501"]  # HTML templates read better unwrapped

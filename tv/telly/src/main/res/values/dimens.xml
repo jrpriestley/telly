@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The same sizes as Sizes.kt. -->
+    <dimen name="space_hair">2dp</dimen>
+    <dimen name="space_xs">4dp</dimen>
+    <dimen name="space_s">8dp</dimen>
+    <dimen name="space_m">12dp</dimen>
+    <dimen name="space_l">16dp</dimen>
+    <dimen name="space_xl">24dp</dimen>
+    <dimen name="edge">32dp</dimen>
+    <dimen name="search_box">320dp</dimen>
+    <!-- Panels over the picture (banner, cards) keep further from the sides. -->
+    <dimen name="inset">64dp</dimen>
+
+    <dimen name="type_caption">12sp</dimen>
+    <dimen name="type_small">14sp</dimen>
+    <dimen name="type_body">17sp</dimen>
+    <dimen name="type_title">20sp</dimen>
+    <dimen name="type_large">28sp</dimen>
+
+    <dimen name="corner_small">4dp</dimen>
+    <dimen name="corner_large">8dp</dimen>
+
+    <dimen name="stroke_hair">1dp</dimen>
+    <dimen name="stroke_line">2dp</dimen>
+    <dimen name="stroke_ring">3dp</dimen>
+</resources>

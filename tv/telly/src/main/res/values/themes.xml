@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- telly's themes, one chosen per TV (Themes.kt). Ember is the default. -->
+<resources>
+    <style name="Telly.Ember" parent="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <item name="tellyAccent">#FFA43B</item>
+        <item name="tellyGround">#15151A</item>
+        <item name="tellyCell">#23232B</item>
+        <item name="tellyCellNow">#2E2A22</item>
+        <item name="tellyText">#F2F0EA</item>
+        <item name="tellyTextDim">#A9A8A0</item>
+        <item name="android:windowBackground">#15151A</item>
+    </style>
+    <style name="Telly.Ocean" parent="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <item name="tellyAccent">#4FC3E8</item>
+        <item name="tellyGround">#0E1620</item>
+        <item name="tellyCell">#1A2633</item>
+        <item name="tellyCellNow">#1C3140</item>
+        <item name="tellyText">#EAF3F8</item>
+        <item name="tellyTextDim">#9BB0BE</item>
+        <item name="android:windowBackground">#0E1620</item>
+    </style>
+    <style name="Telly.Forest" parent="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <item name="tellyAccent">#8BD17C</item>
+        <item name="tellyGround">#111813</item>
+        <item name="tellyCell">#1C261E</item>
+        <item name="tellyCellNow">#233222</item>
+        <item name="tellyText">#EEF3EA</item>
+        <item name="tellyTextDim">#A3B09F</item>
+        <item name="android:windowBackground">#111813</item>
+    </style>
+    <style name="Telly.Rose" parent="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <item name="tellyAccent">#FF7A9C</item>
+        <item name="tellyGround">#1A1218</item>
+        <item name="tellyCell">#2A1E26</item>
+        <item name="tellyCellNow">#3A2230</item>
+        <item name="tellyText">#F7ECEF</item>
+        <item name="tellyTextDim">#B9A3AA</item>
+        <item name="android:windowBackground">#1A1218</item>
+    </style>
+    <style name="Telly.Midnight" parent="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <item name="tellyAccent">#B69CFF</item>
+        <item name="tellyGround">#13111C</item>
+        <item name="tellyCell">#201D2E</item>
+        <item name="tellyCellNow">#2A2540</item>
+        <item name="tellyText">#EEEAF8</item>
+        <item name="tellyTextDim">#A8A3BC</item>
+        <item name="android:windowBackground">#13111C</item>
+    </style>
+    <style name="Telly.Mono" parent="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <item name="tellyAccent">#FFFFFF</item>
+        <item name="tellyGround">#0E0E0E</item>
+        <item name="tellyCell">#1E1E1E</item>
+        <item name="tellyCellNow">#2A2A2A</item>
+        <item name="tellyText">#F2F2F2</item>
+        <item name="tellyTextDim">#9A9A9A</item>
+        <item name="android:windowBackground">#0E0E0E</item>
+    </style>
+    <style name="Telly.Crimson" parent="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <item name="tellyAccent">#FF5C5C</item>
+        <item name="tellyGround">#1A1012</item>
+        <item name="tellyCell">#2A1A1D</item>
+        <item name="tellyCellNow">#3A1E22</item>
+        <item name="tellyText">#F7ECEC</item>
+        <item name="tellyTextDim">#B9A2A4</item>
+        <item name="android:windowBackground">#1A1012</item>
+    </style>
+    <style name="Telly.Gold" parent="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <item name="tellyAccent">#F2C94C</item>
+        <item name="tellyGround">#16140E</item>
+        <item name="tellyCell">#262218</item>
+        <item name="tellyCellNow">#33301C</item>
+        <item name="tellyText">#F5F1E4</item>
+        <item name="tellyTextDim">#B2AC98</item>
+        <item name="android:windowBackground">#16140E</item>
+    </style>
+    <style name="Telly.Teal" parent="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <item name="tellyAccent">#2EC4B6</item>
+        <item name="tellyGround">#0D1716</item>
+        <item name="tellyCell">#182624</item>
+        <item name="tellyCellNow">#1B3532</item>
+        <item name="tellyText">#E8F4F2</item>
+        <item name="tellyTextDim">#9BB3AF</item>
+        <item name="android:windowBackground">#0D1716</item>
+    </style>
+    <style name="Telly.Slate" parent="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <item name="tellyAccent">#9DB4D0</item>
+        <item name="tellyGround">#111418</item>
+        <item name="tellyCell">#1D2229</item>
+        <item name="tellyCellNow">#252D38</item>
+        <item name="tellyText">#EDF0F4</item>
+        <item name="tellyTextDim">#A2AAB4</item>
+        <item name="android:windowBackground">#111418</item>
+    </style>
+    <style name="Telly.Coral" parent="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <item name="tellyAccent">#FF8A65</item>
+        <item name="tellyGround">#1A1311</item>
+        <item name="tellyCell">#2A201C</item>
+        <item name="tellyCellNow">#3A2820</item>
+        <item name="tellyText">#F7EEEA</item>
+        <item name="tellyTextDim">#B9A7A0</item>
+        <item name="android:windowBackground">#1A1311</item>
+    </style>
+    <style name="Telly.Cinema" parent="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <item name="tellyAccent">#E8D5B0</item>
+        <item name="tellyGround">#000000</item>
+        <item name="tellyCell">#141414</item>
+        <item name="tellyCellNow">#201D17</item>
+        <item name="tellyText">#EDE8DE</item>
+        <item name="tellyTextDim">#9A958B</item>
+        <item name="android:windowBackground">#000000</item>
+    </style>
+</resources>

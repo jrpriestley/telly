@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Over an Up next card's art when the card has the focus: an accent ring on the art's edge.
+     A stroke is drawn on a path inset by half its width, so its outer edge has the corner
+     radius plus 1dp: 3dp here gives exactly the art's own 4dp corners. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:enterFadeDuration="120" android:exitFadeDuration="120">
+    <item android:state_focused="true">
+        <shape><stroke android:width="2dp" android:color="?attr/tellyAccent" /><corners android:radius="3dp" /></shape>
+    </item>
+    <item><shape><solid android:color="@android:color/transparent" /></shape></item>
+</selector>

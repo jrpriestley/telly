@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A theme's colours (themes.xml): everything telly draws takes them from here. -->
+    <attr name="tellyAccent" format="color" />   <!-- focus, the live point -->
+    <attr name="tellyGround" format="color" />   <!-- behind everything -->
+    <attr name="tellyCell" format="color" />     <!-- a guide cell, a tab -->
+    <attr name="tellyCellNow" format="color" />  <!-- a guide cell on now -->
+    <attr name="tellyText" format="color" />
+    <attr name="tellyTextDim" format="color" />
+</resources>

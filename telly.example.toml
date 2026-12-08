@@ -1,0 +1,23 @@
+# telly settings: copy to /etc/telly/telly.toml and change what you need.
+# Every key is optional; the values below are the defaults (homehub's).
+
+[paths]
+channels = "/etc/telly/channels.toml"   # the channels (channels.example.toml)
+state_dir = "/var/lib/telly"            # catalog.json, numbers.json, schedule/, state.lock
+
+[jellyfin]
+url = "http://localhost:8096"           # as telly reaches it
+public_url = "http://10.7.0.1:8096"     # as the TVs reach it: streams and art
+credentials = "/etc/telly/jellyfin.env" # user=… and pass=… lines; root-only
+refresh_minutes = 60                    # read Jellyfin again when the catalog is older
+
+[schedule]
+timezone = "America/Toronto"            # blocks' times are this clock's
+ahead_hours = 49                        # how far ahead every channel is settled
+
+[web]
+host = "0.0.0.0"                        # the router firewall drops WAN
+port = 8094
+tls_dir = "/etc/homehub-router/tls"    # server.crt and server.key, from homehub's CA
+admins = ["bo-web"]                     # the admin page: everything
+viewers = ["al"]                        # the admin page: the guide only

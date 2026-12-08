@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A hairline round the guide's preview, drawn over its edge: the picture shows through. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android">
+    <solid android:color="@android:color/transparent" />
+    <stroke android:width="@dimen/stroke_hair" android:color="#40FFFFFF" />
+</shape>

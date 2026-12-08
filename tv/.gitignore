@@ -1,0 +1,6 @@
+.gradle/
+build/
+build.nosync/
+app/build/
+app/build.nosync/
+local.properties
