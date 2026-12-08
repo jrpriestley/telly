@@ -686,9 +686,21 @@ def _int(query: dict, key: str, default: object = ...) -> int | None:
         raise ValueError(f"{key} is a whole number") from None
 
 
+def plain_http_redirect(connection: socket.socket) -> None:
+    """Answer plain HTTP on the HTTPS port (http://telly, or a bare name typed in a browser)
+    with a redirect to https://."""
+    request = connection.recv(4096).decode("latin-1")
+    host = re.search(r"^Host:\s*([A-Za-z0-9.:-]+)\s*$", request, re.M | re.I)
+    location = f"https://{host.group(1) if host else 'telly'}/"
+    connection.sendall(
+        f"HTTP/1.1 301 Moved Permanently\r\nLocation: {location}\r\n"
+        "Content-Length: 0\r\nConnection: close\r\n\r\n".encode()
+    )
+
+
 class TlsServer(http.server.ThreadingHTTPServer):
     """HTTPS, with each handshake in the request's own thread, so a stuck client holds up
-    no one else."""
+    no one else. Plain HTTP on the same port is sent on to https://."""
 
     daemon_threads = True
 
@@ -709,6 +721,11 @@ class TlsServer(http.server.ThreadingHTTPServer):
             self.RequestHandlerClass(request, client_address, self)
             return
         try:
+            first = request.recv(1, socket.MSG_PEEK)
+            if first != b"\x16":  # anything but a TLS handshake is plain HTTP
+                if first:
+                    plain_http_redirect(request)
+                return
             secure = self.context.wrap_socket(request, server_side=True)
         except (OSError, ssl.SSLError):
             return

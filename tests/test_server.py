@@ -2,6 +2,7 @@ import gzip
 import http.client
 import io
 import json
+import ssl
 import threading
 import time
 import urllib.parse
@@ -483,3 +484,13 @@ def test_a_live_channel_can_be_liked_into_favourites(running, monkeypatch):
     assert 801 in next(v for v in body["views"] if v["name"] == "Favourites")["channels"]
     status, _ = running.post("/api/favourite?room=main", {"item": "channel:nope:1", "on": "1"})
     assert status == 400
+
+
+def test_plain_http_on_the_https_port_goes_to_https():
+    httpd = server.TlsServer(("127.0.0.1", 0), ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    conn = http.client.HTTPConnection("127.0.0.1", httpd.server_address[1], timeout=10)
+    conn.request("GET", "/guide", headers={"Host": "telly"})
+    response = conn.getresponse()
+    assert response.status == 301 and response.getheader("Location") == "https://telly/"
+    httpd.shutdown()

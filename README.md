@@ -4,6 +4,14 @@ A home's own TV channels, made from its Jellyfin library. A small server decides
 channel, ahead of time and for the whole house; a native Fire TV app tunes in, so every room sees
 the same programme at the same second, like broadcast TV.
 
+| Watching | The guide |
+|---|---|
+| ![A film playing, with the banner up: what's on, Up next and the actions](docs/watching.png) | ![The guide: channels, what's on and a live preview](docs/guide.png) |
+| **The Library** | **A film's page** |
+| ![The Library's films](docs/library.png) | ![A film's page: details, cast and more like it](docs/title.png) |
+
+The pictures use made-up data: invented films and shows, with drawn art.
+
 **This is for reading, not installing.** It is a published copy of part of a private project, and
 it depends on one house's setup. See [Caveats](#caveats).
 
